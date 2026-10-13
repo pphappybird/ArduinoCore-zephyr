@@ -67,6 +67,9 @@ foreach(variant ${VARIANTS})
 	# exclude other problematic macros shared between C and C++
 	list(FILTER LLEXT_BASE_CFLAGS EXCLUDE REGEX "-fdiagnostics-color=always")
 
+	# keep MicroPrintf output in sketches
+	list(FILTER LLEXT_BASE_CFLAGS EXCLUDE REGEX "^-DTF_LITE_STRIP_ERROR_STRINGS")
+
 	# no absolute EDK path must be left, or the core package cannot be moved
 	set(abs_flags ${LLEXT_ALL_INCLUDE_CFLAGS} ${LLEXT_BASE_CFLAGS})
 	list(FILTER abs_flags INCLUDE REGEX "${dir}")
