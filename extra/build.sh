@@ -111,6 +111,8 @@ mapfile -t args < <(jq -cr '.args' <<< "$chosen_board" | grep -oP "$arg_token")
 # the cmake arguments come after the board's ones
 args+=("${cmake_args[@]}")
 upload_offset=$(jq -cr '.upload_offset' <<< "$chosen_board")
+companion_target=$(jq -cr '.companion_target' <<< "$chosen_board")
+companion_app=$(jq -cr '.companion_app' <<< "$chosen_board")
 
 # extra CMake arguments for the loader build only
 debug_args=()
@@ -294,6 +296,15 @@ fi
 if [ -f firmwares/${variant}/bootloader.hex ] && [ ! -f firmwares/${variant}/burner.bin ]; then
 	log_msg error "Bootloader updater for '${variant}' not built" >&2
 	exit 1
+fi
+
+# Build the optional companion image (e.g. the PSE84 CM55 Ethos-U55 server)
+rm -f firmwares/${variant}/companion.hex
+if [ -n "${companion_target:-}" ] && [ -n "${companion_app:-}" ]; then
+	COMPANION_BUILD_DIR=build/${variant}_companion
+	rm -rf ${COMPANION_BUILD_DIR}
+	west build -d ${COMPANION_BUILD_DIR} -b ${companion_target} --no-sysbuild ${companion_app}
+	cp ${COMPANION_BUILD_DIR}/zephyr/zephyr.hex firmwares/${variant}/companion.hex
 fi
 
 # Generate the provides.ld file for linked builds
