@@ -1,0 +1,10 @@
+# Copyright (c) Arduino s.r.l. and/or its affiliated companies
+# SPDX-License-Identifier: Apache-2.0
+
+# Known issues of native_sim posing as this board (see known_example_issues.txt
+# for the format).
+
+# LED_BUILTIN is pin 36, not the emulated LED pin 13 checked by the test
+examples/arduino-examples/examples/01.Basics/Blink$
+# native_sim has no Serial1
+examples/arduino-examples/examples/04.Communication/MultiSerial
