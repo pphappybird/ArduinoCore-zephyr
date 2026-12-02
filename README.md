@@ -19,7 +19,7 @@ upstream.
 Infineon support is currently being implemented for two microcontrollers families:
 
 * [**PSOC™ Edge**](https://www.infineon.com/products/microcontroller/32-bit-psoc-arm-cortex/32-bit-psoc-edge-arm): Development is hosted in the
-  [`edge-main`](https://github.com/Infineon/ArduinoCore-zephyr/tree/edge-main)
+  [`ifx-main`](https://github.com/Infineon/ArduinoCore-zephyr/tree/ifx-main)
   branch.
 
 > [!TIP]
