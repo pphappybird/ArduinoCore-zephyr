@@ -808,5 +808,7 @@ kit_pse84_ai.bootloader.tool=openocd
 kit_pse84_ai.bootloader.tool.default=openocd
 kit_pse84_ai.tools.openocd.bootloader.pattern.windows=cmd /C cd /D "{runtime.platform.path}/firmwares" && "{path}/{cmd}" {bootloader.verbose} -s "{path}/scripts/" -s "{path}/share/openocd/scripts/" -s "{runtime.platform.path}/variants/{build.variant}/" -f "{runtime.platform.path}/variants/{build.variant}/openocd.cfg" -c "set bootloader_file [list {build.variant}/loader.hex]; set companion_file [list {build.variant}/companion.hex]; telnet_port disabled; init; reset init; halt; adapter speed 10000; program $bootloader_file; program $companion_file; reset run; shutdown"
 kit_pse84_ai.bootloader.target=pse84
+# Programmers burn the bootloader with swd_flash.pattern
+kit_pse84_ai.swd_flash.pattern={tools.openocd.bootloader.pattern}
 
 ##############################################################################################################
